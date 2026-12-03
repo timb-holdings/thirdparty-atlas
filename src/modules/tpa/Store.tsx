@@ -29,4 +29,4 @@ export function DataSheet() {
   const { A } = useAA();
   return <KitData schema={<Schema />} summary={D => A.plural((D.vendors || []).length, 'vendor') + ', ' + A.plural((D.services || []).length, 'service') + ', ' + A.plural((D.contracts || []).length, 'contract') + ', ' + A.plural((D.assessments || []).length, 'assessment')} />;
 }
-export const RevisionsSheet = () => <KitRevisions n="11" />;
+export const RevisionsSheet = () => <KitRevisions n="12" />;

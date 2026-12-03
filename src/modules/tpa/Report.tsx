@@ -7,16 +7,17 @@ import { Fld, Modal, Sel } from '../app/Forms';
 import { ATLAS_CSS } from './atlas.css.generated';
 import { ConcentrationSheet, ContractsSheet, DiligenceSheet, FindingsSheet, FourthSheet, MonitoringSheet, TieringSheet } from './Analysis';
 import { MapSVG } from './MapSheet';
+import { RiskQuadrantSheet } from './RiskQuadrant';
 import { REG_TABS, RegTable } from './Register';
 import { VendorFile } from './VendorFile';
 import { SevTag, Tab, TierChip, Tiles, useAA, type Any, type Ctx } from './ui';
 
 export const REPORT_SECTIONS: [string, string, boolean][] = [
   ['summary', 'Executive summary', true], ['map', 'Fig. 1 Dependency map', true], ['tiering', 'Tiering', true], ['diligence', 'Due diligence', true], ['contracts', 'Contracts', true], ['monitoring', 'Monitoring', true],
-  ['fourth', 'Fourth parties', true], ['concentration', 'Concentration and exit', true], ['findings', 'Findings', true], ['register', 'Register tables', false], ['vfiles', 'Vendor files', true], ['history', 'Revision history', true]];
+  ['fourth', 'Fourth parties', true], ['concentration', 'Concentration and exit', true], ['findings', 'Findings', true], ['quadrant', 'Vendor risk quadrant', true], ['register', 'Register tables', false], ['vfiles', 'Vendor files', true], ['history', 'Revision history', true]];
 const SHEETS: Record<string, () => ReactElement> = {
   tiering: () => <TieringSheet />, diligence: () => <DiligenceSheet />, contracts: () => <ContractsSheet />, monitoring: () => <MonitoringSheet />,
-  fourth: () => <FourthSheet />, concentration: () => <ConcentrationSheet />, findings: () => <FindingsSheet />
+  fourth: () => <FourthSheet />, concentration: () => <ConcentrationSheet />, findings: () => <FindingsSheet />, quadrant: () => <RiskQuadrantSheet />
 };
 
 function Cover({ opts, scopeText, draft }: { opts: Any; scopeText: string; draft: boolean }) {

@@ -108,7 +108,7 @@ export function DossierBody({ id }: { id: string }) {
     const oi = A.issuesOf(id).filter(A.openIssue);
     body.push(<Sec key="7" title="Open issues" n={n(oi.length)}><RecList list={oi} line={L.is} empty="None open" />{add('issue', 'Issue')}</Sec>);
     body.push(<Sec key="8" title="Monitoring" n={n(A.eventsOf(id).length)}><RecList list={A.eventsOf(id).slice(0, 6)} line={L.ev} empty="Nothing logged" />{add('event', 'Monitoring entry')}</Sec>);
-    body.push(<Sec key="9" title="Fourth parties" n={n(A.subsOf(id).length)}>{o.noSubs && !A.subsOf(id).length ? <p className="mono-muted">Confirmed it uses none.</p> : <RecList list={A.subsOf(id)} line={L.sub} empty="None recorded" />}{add('sub', 'Subcontractor')}</Sec>);
+    body.push(<Sec key="9" title="Fourth parties" n={n(A.subsOf(id).length)}>{o.noSubs && !A.subsOf(id).length ? <p className="mono-muted">Confirmed it uses none.</p> : <RecList list={A.subsOf(id)} line={L.sub} empty="None recorded" />}{add('sub', 'Fourth party')}</Sec>);
     body.push(<Sec key="10" title="Exit plans" n={n(A.exitsOf(id).length)}><RecList list={A.exitsOf(id)} line={x => <>{x.strategy || 'Plan'} {em([x.status, x.weeks != null ? x.weeks + ' weeks' : '', x.tested ? 'tested ' + A.fmtD(x.tested) : ''].filter(Boolean).join(' · '))}</>} empty="None" />{add('exit', 'Exit plan')}</Sec>);
     const TH = A.tierHistory(id);
     if (TH.length) body.push(<Sec key="11" title="Tier history" n={n(TH.length)}><div className="lst">{TH.slice(0, 8).map((x: Any, i: number) => {
@@ -156,7 +156,7 @@ export function DossierBody({ id }: { id: string }) {
     const U = A.usersOf(id);
     body.push(<Head key="h" id={id} kindText="Fourth party" pills={[<Pill>{o.category || 'Other'}</Pill>, o.country ? <Pill>{o.country}</Pill> : null, A.partyVendor(o) ? <Pill>also a direct vendor</Pill> : null]} />);
     body.push(<Sec key="1" title="Details"><Kv rows={[['Country', <JurLabel j={o.country} />], ['Direct vendor record', A.partyVendor(o) ? <VLink vid={o.vendor} /> : ''], ['Notes', o.notes || '']]} /></Sec>);
-    body.push(<Sec key="2" title="Vendors that rely on it" n={n(U.length)}><RecList list={U} line={s => { const v = A.vendor(s.vendor) || {}; return <><TierChip t={A.tierFor(s.vendor)} /> {v.name || s.vendor} {em([s.role, s.critical ? 'critical' : '', s.approved === 'Yes' ? 'approved' : 'approval ' + String(s.approved).toLowerCase()].filter(Boolean).join(' · '))}</>; }} empty="None" /></Sec>);
+    body.push(<Sec key="2" title="Vendors that rely on it" n={n(U.length)}><RecList list={U} line={s => { const v = A.vendor(s.vendor) || {}; return <><TierChip t={A.tierFor(s.vendor)} /> {v.name || s.vendor} {em([s.role, s.critical ? 'critical' : '', s.approved === 'Yes' ? 'approved' : 'approval ' + String(s.approved).toLowerCase()].filter(Boolean).join(' · '))}</>; }} empty="None" />{print ? null : <AddBtn kind="sub" pre={'party:' + id}>+ Vendor that relies on it</AddBtn>}</Sec>);
     body.push(F(id));
   } else if (k === 'sub') {
     body.push(<Head key="h" id={id} kindText="Subcontracting link" pills={[o.critical ? <Pill>critical</Pill> : null, o.dataAccess ? <Pill>handles data</Pill> : null, <Pill>approval {String(o.approved).toLowerCase()}</Pill>]} />);

@@ -9,6 +9,7 @@ import { AcceptForm, RecordForm } from './Forms';
 import { ImportDialog } from './Import';
 import { MapSheet } from './MapSheet';
 import { RegisterSheet } from './Register';
+import { RiskQuadrantSheet } from './RiskQuadrant';
 import { ExportDialog } from './Report';
 import { SettingsSheet } from './Settings';
 import { DataSheet, RevisionsSheet } from './Store';
@@ -33,7 +34,7 @@ function Filters({ set }: { set(k: string, v: Any): void }) {
 export const tpaAtlas: AtlasConfig = {
   id: 'tpa', dom: 'tpa', create: createTpaAtlas, plateKey: 'tpatlas.plate',
   views: [['map', '01', 'Map'], ['register', '02', 'Register'], ['tiering', '03', 'Tiering'], ['diligence', '04', 'Due diligence'], ['contracts', '05', 'Contracts'], ['monitoring', '06', 'Monitoring'],
-    ['fourth', '07', 'Fourth parties'], ['concentration', '08', 'Concentration and exit'], ['vendors', '09', 'Vendor files'], ['findings', '10', 'Findings'], ['revisions', '11', 'Revisions'], ['settings', 'S', 'Settings'], ['data', 'A', 'Data']],
+    ['fourth', '07', 'Fourth parties'], ['concentration', '08', 'Concentration and exit'], ['vendors', '09', 'Vendor files'], ['findings', '10', 'Findings'], ['quadrant', '11', 'Risk quadrant'], ['revisions', '12', 'Revisions'], ['settings', 'S', 'Settings'], ['data', 'A', 'Data']],
   lbl: 'Client', sub: 'who the organisation depends on',
   kpis: A => {
     const K = A.kpiData(), DB = A.DB;
@@ -52,10 +53,10 @@ export const tpaAtlas: AtlasConfig = {
   clearFilters: st => { st.q = ''; st.tier = ''; st.status = ''; st.type = ''; st.fn = ''; st.resid = ''; st.flag = false; st.flimit = 200; },
   Filters,
   count: A => { const DB = A.DB, n = DB.vendors.length, v = DB.vendors.filter((x: Any) => A.vendorPass(x.id)).length; return A.filtersOn() ? v + ' of ' + A.plural(n, 'vendor') + ' shown' : A.plural(n, 'vendor') + ', ' + A.plural(DB.services.length, 'service') + ', ' + A.plural(DB.contracts.length, 'contract'); },
-  addKinds: [['vendor', 'Vendor'], ['svc', 'Service'], ['contract', 'Contract'], ['assess', 'Assessment'], ['issue', 'Issue'], ['event', 'Monitoring entry'], ['party', 'Fourth party'], ['sub', 'Subcontracting link'], ['exit', 'Exit plan']],
+  addKinds: [['vendor', 'Vendor'], ['svc', 'Service'], ['contract', 'Contract'], ['assess', 'Assessment'], ['issue', 'Issue'], ['event', 'Monitoring entry'], ['party', 'Fourth party'], ['sub', 'Vendor to fourth party link'], ['exit', 'Exit plan']],
   importLabel: 'Import',
   sheets: { map: MapSheet, register: RegisterSheet, tiering: TieringSheet, diligence: DiligenceSheet, contracts: ContractsSheet, monitoring: MonitoringSheet, fourth: FourthSheet,
-    concentration: ConcentrationSheet, vendors: VendorsSheet, findings: FindingsSheet, revisions: RevisionsSheet, settings: SettingsSheet, data: DataSheet },
+    concentration: ConcentrationSheet, vendors: VendorsSheet, findings: FindingsSheet, quadrant: RiskQuadrantSheet, revisions: RevisionsSheet, settings: SettingsSheet, data: DataSheet },
   sheetKey: (A, v) => v === 'settings' ? A.DB.jurisdictions.map((j: Any) => j.id).join('|') : v,
   extras: (A, go) => ({ vfile: (vid: string) => { A.st.vsel = vid; go('vendors'); setTimeout(() => document.getElementById('vfile')?.scrollIntoView(), 0); } }),
   Dossier, RecordForm, AcceptForm, ImportDialog, ExportDialog
